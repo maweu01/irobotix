@@ -1,0 +1,359 @@
+{
+  "drones": [
+    {
+      "id": "DRN-001",
+      "name": "PHANTOM-01",
+      "manufacturer": "DJI",
+      "model": "Phantom 4 Pro V2",
+      "serial": "SN-PH4P-2024-0471",
+      "firmware": "v01.06.0140",
+      "max_flight_time": 30,
+      "payload_capacity": 0.0,
+      "battery_type": "LiPo 5870mAh 15.2V",
+      "rtk": false,
+      "status": "ready",
+      "total_flights": 312,
+      "total_hours": 94,
+      "battery_pct": 87,
+      "components": {
+        "Motors": "OK",
+        "ESC": "OK",
+        "IMU": "OK",
+        "GPS": "OK",
+        "Camera": "OK",
+        "FC": "OK"
+      },
+      "repair_history": [
+        {
+          "type": "Preventive Maintenance",
+          "date": "2024-10-15",
+          "description": "Full motor inspection, prop replacement, firmware update",
+          "parts_replaced": "4x CF Props, Motor bearings",
+          "technician": "J. Mwangi"
+        },
+        {
+          "type": "Camera Replacement",
+          "date": "2024-07-02",
+          "description": "Gimbal replaced after hard landing incident",
+          "parts_replaced": "Gimbal assembly, Vibration dampers",
+          "technician": "S. Kariuki"
+        }
+      ]
+    },
+    {
+      "id": "DRN-002",
+      "name": "MAVIC3M-01",
+      "manufacturer": "DJI",
+      "model": "Mavic 3 Multispectral",
+      "serial": "SN-M3M-2024-1182",
+      "firmware": "v05.02.0412",
+      "max_flight_time": 43,
+      "payload_capacity": 0.0,
+      "battery_type": "LiPo 5000mAh 15.4V (TB51)",
+      "rtk": true,
+      "status": "active",
+      "total_flights": 89,
+      "total_hours": 61,
+      "battery_pct": 72,
+      "components": {
+        "Motors": "OK",
+        "ESC": "OK",
+        "IMU": "OK",
+        "GPS": "OK",
+        "Camera": "OK",
+        "FC": "OK"
+      },
+      "repair_history": [
+        {
+          "type": "Software Update",
+          "date": "2024-11-01",
+          "description": "Firmware update to latest stable release, RTK calibration",
+          "parts_replaced": "None",
+          "technician": "R. Odhiambo"
+        }
+      ]
+    },
+    {
+      "id": "DRN-003",
+      "name": "M300-01",
+      "manufacturer": "DJI",
+      "model": "Matrice 300 RTK",
+      "serial": "SN-M300-2023-0033",
+      "firmware": "v57.01.00.01",
+      "max_flight_time": 55,
+      "payload_capacity": 2.7,
+      "battery_type": "TB60 LiPo 5935mAh",
+      "rtk": true,
+      "status": "maintenance",
+      "total_flights": 541,
+      "total_hours": 247,
+      "battery_pct": 41,
+      "components": {
+        "Motors": "WARN",
+        "ESC": "OK",
+        "IMU": "OK",
+        "GPS": "OK",
+        "Camera": "OK",
+        "FC": "WARN"
+      },
+      "repair_history": [
+        {
+          "type": "Motor Replacement",
+          "date": "2024-09-18",
+          "description": "Motor 3 replaced after vibration anomaly detected in flight logs",
+          "parts_replaced": "Motor 3 (3512 brushless), ESC unit",
+          "technician": "J. Mwangi"
+        },
+        {
+          "type": "Full Service",
+          "date": "2024-06-12",
+          "description": "500-hour full inspection, all bearings replaced, frame inspection",
+          "parts_replaced": "All motor bearings, Landing gear rubber mounts",
+          "technician": "External — DJI Certified"
+        },
+        {
+          "type": "GPS Module",
+          "date": "2024-03-04",
+          "description": "Dual antenna GPS replaced after positioning errors observed",
+          "parts_replaced": "GPS/GLONASS module, RTK antenna",
+          "technician": "S. Kariuki"
+        }
+      ]
+    },
+    {
+      "id": "DRN-004",
+      "name": "WINGTRA-01",
+      "manufacturer": "WingtraOne",
+      "model": "GEN II VTOL",
+      "serial": "SN-WT-2024-0892",
+      "firmware": "v2.8.1",
+      "max_flight_time": 55,
+      "payload_capacity": 0.8,
+      "battery_type": "LiPo 22000mAh 22.2V",
+      "rtk": true,
+      "status": "ready",
+      "total_flights": 67,
+      "total_hours": 58,
+      "battery_pct": 95,
+      "components": {
+        "Motors": "OK",
+        "ESC": "OK",
+        "IMU": "OK",
+        "GPS": "OK",
+        "Camera": "OK",
+        "FC": "OK"
+      },
+      "repair_history": []
+    },
+    {
+      "id": "DRN-005",
+      "name": "AGRAS-T40",
+      "manufacturer": "DJI",
+      "model": "Agras T40",
+      "serial": "SN-T40-2024-2241",
+      "firmware": "v10.00.20.10",
+      "max_flight_time": 16,
+      "payload_capacity": 40.0,
+      "battery_type": "AG-P102 LiPo 30000mAh",
+      "rtk": true,
+      "status": "grounded",
+      "total_flights": 203,
+      "total_hours": 49,
+      "battery_pct": 18,
+      "components": {
+        "Motors": "OK",
+        "ESC": "FAULT",
+        "IMU": "OK",
+        "GPS": "OK",
+        "Camera": "OK",
+        "FC": "OK"
+      },
+      "repair_history": [
+        {
+          "type": "ESC Fault",
+          "date": "2024-11-10",
+          "description": "ESC unit 2 failure detected during pre-flight check. Grounded pending replacement.",
+          "parts_replaced": "Pending",
+          "technician": "Pending"
+        }
+      ]
+    },
+    {
+      "id": "DRN-006",
+      "name": "EBEE-X-01",
+      "manufacturer": "senseFly",
+      "model": "eBee X Fixed Wing",
+      "serial": "SN-EBEEX-2023-0561",
+      "firmware": "v3.0.4",
+      "max_flight_time": 90,
+      "payload_capacity": 0.5,
+      "battery_type": "LiPo 10500mAh 14.8V",
+      "rtk": true,
+      "status": "ready",
+      "total_flights": 178,
+      "total_hours": 163,
+      "battery_pct": 82,
+      "components": {
+        "Motors": "OK",
+        "ESC": "OK",
+        "IMU": "OK",
+        "GPS": "OK",
+        "Camera": "OK",
+        "FC": "OK"
+      },
+      "repair_history": [
+        {
+          "type": "Wing Repair",
+          "date": "2024-08-21",
+          "description": "Port wing trailing edge damage repaired after rough landing in crosswind",
+          "parts_replaced": "Wing tip section (foam + skin)",
+          "technician": "J. Mwangi"
+        }
+      ]
+    }
+  ],
+  "batteries": [
+    {
+      "id": "BAT-001",
+      "drone_id": "DRN-001",
+      "chemistry": "LiPo",
+      "capacity_mah": 5870,
+      "voltage": 15.2,
+      "health_pct": 91,
+      "charge_cycles": 187,
+      "max_cycles": 300,
+      "last_service": "2024-10-15",
+      "manufacture_date": "2024-01-10"
+    },
+    {
+      "id": "BAT-002",
+      "drone_id": "DRN-001",
+      "chemistry": "LiPo",
+      "capacity_mah": 5870,
+      "voltage": 15.1,
+      "health_pct": 88,
+      "charge_cycles": 212,
+      "max_cycles": 300,
+      "last_service": "2024-10-15",
+      "manufacture_date": "2024-01-10"
+    },
+    {
+      "id": "BAT-003",
+      "drone_id": "DRN-002",
+      "chemistry": "LiPo",
+      "capacity_mah": 5000,
+      "voltage": 15.4,
+      "health_pct": 96,
+      "charge_cycles": 74,
+      "max_cycles": 400,
+      "last_service": "2024-11-01",
+      "manufacture_date": "2024-04-22"
+    },
+    {
+      "id": "BAT-004",
+      "drone_id": "DRN-003",
+      "chemistry": "LiPo",
+      "capacity_mah": 5935,
+      "voltage": 15.0,
+      "health_pct": 63,
+      "charge_cycles": 441,
+      "max_cycles": 500,
+      "last_service": "2024-09-18",
+      "manufacture_date": "2022-11-05"
+    },
+    {
+      "id": "BAT-005",
+      "drone_id": "DRN-003",
+      "chemistry": "LiPo",
+      "capacity_mah": 5935,
+      "voltage": 14.8,
+      "health_pct": 58,
+      "charge_cycles": 469,
+      "max_cycles": 500,
+      "last_service": "2024-09-18",
+      "manufacture_date": "2022-11-05"
+    },
+    {
+      "id": "BAT-006",
+      "drone_id": "DRN-004",
+      "chemistry": "LiPo",
+      "capacity_mah": 22000,
+      "voltage": 22.2,
+      "health_pct": 98,
+      "charge_cycles": 42,
+      "max_cycles": 300,
+      "last_service": "2024-10-30",
+      "manufacture_date": "2024-05-14"
+    },
+    {
+      "id": "BAT-007",
+      "drone_id": "DRN-005",
+      "chemistry": "LiPo",
+      "capacity_mah": 30000,
+      "voltage": 43.8,
+      "health_pct": 41,
+      "charge_cycles": 289,
+      "max_cycles": 300,
+      "last_service": "2024-10-05",
+      "manufacture_date": "2023-03-20"
+    },
+    {
+      "id": "BAT-008",
+      "drone_id": "DRN-006",
+      "chemistry": "LiPo",
+      "capacity_mah": 10500,
+      "voltage": 14.8,
+      "health_pct": 85,
+      "charge_cycles": 143,
+      "max_cycles": 200,
+      "last_service": "2024-08-21",
+      "manufacture_date": "2023-07-01"
+    }
+  ],
+  "faults": [
+    {
+      "id": "FLT-001",
+      "drone_id": "DRN-003",
+      "system": "Propulsion",
+      "component": "Motor 1",
+      "severity": "warning",
+      "description": "Elevated vibration index (1.8x baseline) detected in flight telemetry. Motor 1 bearing inspection required.",
+      "date": "2024-11-08",
+      "status": "open",
+      "logged_by": "AutoDiag"
+    },
+    {
+      "id": "FLT-002",
+      "drone_id": "DRN-003",
+      "system": "Flight Controller",
+      "component": "IMU Calibration",
+      "severity": "warning",
+      "description": "IMU drift exceeds 0.05°/s threshold in extended hover. Recalibration scheduled.",
+      "date": "2024-11-09",
+      "status": "open",
+      "logged_by": "J. Mwangi"
+    },
+    {
+      "id": "FLT-003",
+      "drone_id": "DRN-005",
+      "system": "Propulsion",
+      "component": "ESC Unit 2",
+      "severity": "critical",
+      "description": "ESC 2 overcurrent fault at 47A threshold during spin-up. Unit unresponsive. Drone grounded pending replacement.",
+      "date": "2024-11-10",
+      "status": "open",
+      "logged_by": "AutoDiag"
+    },
+    {
+      "id": "FLT-004",
+      "drone_id": "DRN-001",
+      "system": "Camera",
+      "component": "Lens",
+      "severity": "info",
+      "description": "Minor dust ingestion on sensor reported. Cleaning recommended before next survey mission.",
+      "date": "2024-11-05",
+      "status": "open",
+      "logged_by": "S. Kariuki"
+    }
+  ]
+}

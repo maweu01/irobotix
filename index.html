@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UAV Operations & Engineering Intelligence System">
+  <title>UOEIS — UAV Operations & Engineering Intelligence System</title>
+  <base href="./">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <!-- Leaflet Draw CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" crossorigin="">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=JetBrains+Mono:wght@300;400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ══════════════════════════ TOP NAV ══════════════════════════ -->
+    <header id="topnav">
+      <div class="nav-brand">
+        <div class="brand-hex">⬡</div>
+        <div class="brand-text">
+          <span class="brand-name">UOEIS</span>
+          <span class="brand-tagline">UAV Operations &amp; Engineering Intelligence System</span>
+        </div>
+      </div>
+
+      <div class="nav-status-bar">
+        <div class="status-pill" id="stat-time"><i class="fa fa-clock"></i> <span id="sys-time">--:--:--</span></div>
+        <div class="status-pill" id="stat-gps"><i class="fa fa-satellite-dish"></i> GPS <span class="badge badge-ok">LOCK</span></div>
+        <div class="status-pill" id="stat-conn"><i class="fa fa-wifi"></i> LINK <span class="badge badge-ok" id="conn-badge">ACTIVE</span></div>
+        <div class="status-pill" id="stat-fleet"><i class="fa fa-helicopter"></i> FLEET <span class="badge badge-warn" id="fleet-badge">LOADING</span></div>
+        <div class="status-pill" id="stat-weather"><i class="fa fa-wind"></i> WIND <span id="wind-val">240° 12kt</span></div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-btn" id="btn-new-mission" title="New Mission"><i class="fa fa-plus"></i> MISSION</button>
+        <button class="nav-btn btn-accent" id="btn-export-menu" title="Export Data"><i class="fa fa-download"></i> EXPORT</button>
+        <button class="nav-btn" id="btn-alerts" title="Alerts"><i class="fa fa-bell"></i><span class="alert-dot" id="alert-dot"></span></button>
+      </div>
+    </header>
+
+    <!-- ══════════════════════════ WORKSPACE ══════════════════════════ -->
+    <div id="workspace">
+
+      <!-- ══ LEFT PANEL ══ -->
+      <aside id="left-panel">
+        <nav class="panel-tabs">
+          <button class="ptab active" data-tab="fleet"><i class="fa fa-helicopter"></i><br>FLEET</button>
+          <button class="ptab" data-tab="missions"><i class="fa fa-route"></i><br>OPS</button>
+          <button class="ptab" data-tab="layers"><i class="fa fa-layer-group"></i><br>LAYERS</button>
+          <button class="ptab" data-tab="maintenance"><i class="fa fa-wrench"></i><br>MAINT</button>
+          <button class="ptab" data-tab="survey"><i class="fa fa-draw-polygon"></i><br>SURVEY</button>
+        </nav>
+
+        <div class="panel-body">
+          <!-- FLEET TAB -->
+          <div class="tab-pane active" id="tab-fleet">
+            <div class="pane-header">
+              <h3>FLEET REGISTRY</h3>
+              <button class="mini-btn" id="btn-add-drone"><i class="fa fa-plus"></i></button>
+            </div>
+            <div class="search-bar">
+              <i class="fa fa-search"></i>
+              <input type="text" id="fleet-search" placeholder="Search drones...">
+            </div>
+            <div id="fleet-list" class="scroll-list"></div>
+            <div class="sub-section">
+              <h4>BATTERY LIFECYCLE</h4>
+              <div id="battery-list" class="scroll-list"></div>
+            </div>
+          </div>
+
+          <!-- MISSIONS TAB -->
+          <div class="tab-pane" id="tab-missions">
+            <div class="pane-header">
+              <h3>MISSION OPS</h3>
+              <button class="mini-btn" id="btn-create-mission"><i class="fa fa-plus"></i></button>
+            </div>
+            <div class="mission-filters">
+              <button class="filter-btn active" data-filter="all">ALL</button>
+              <button class="filter-btn" data-filter="planned">PLANNED</button>
+              <button class="filter-btn" data-filter="active">ACTIVE</button>
+              <button class="filter-btn" data-filter="completed">DONE</button>
+            </div>
+            <div id="mission-list" class="scroll-list"></div>
+          </div>
+
+          <!-- LAYERS TAB -->
+          <div class="tab-pane" id="tab-layers">
+            <div class="pane-header"><h3>GIS LAYERS</h3></div>
+            <div class="layer-group">
+              <div class="layer-group-title">BASE MAPS</div>
+              <div id="basemap-controls" class="scroll-list"></div>
+            </div>
+            <div class="layer-group">
+              <div class="layer-group-title">AIRSPACE</div>
+              <div id="airspace-layers" class="scroll-list"></div>
+            </div>
+            <div class="layer-group">
+              <div class="layer-group-title">OPERATIONAL</div>
+              <div id="operational-layers" class="scroll-list"></div>
+            </div>
+            <div class="layer-group">
+              <div class="layer-group-title">LOAD CUSTOM</div>
+              <div class="upload-zone" id="geojson-drop">
+                <i class="fa fa-cloud-upload-alt"></i>
+                <span>Drop GeoJSON / KML</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAINTENANCE TAB -->
+          <div class="tab-pane" id="tab-maintenance">
+            <div class="pane-header"><h3>MAINTENANCE</h3></div>
+            <div class="alert-summary" id="maint-alerts"></div>
+            <div id="fault-list" class="scroll-list"></div>
+            <div class="sub-section">
+              <h4>DIAGNOSTIC WORKFLOWS</h4>
+              <div id="diag-list" class="scroll-list"></div>
+            </div>
+          </div>
+
+          <!-- SURVEY TAB -->
+          <div class="tab-pane" id="tab-survey">
+            <div class="pane-header"><h3>SURVEY PLANNER</h3></div>
+            <div class="survey-controls">
+              <div class="form-group">
+                <label>FLIGHT ALTITUDE (m)</label>
+                <input type="number" id="sur-altitude" value="120" min="30" max="500">
+              </div>
+              <div class="form-group">
+                <label>SIDE OVERLAP (%)</label>
+                <input type="range" id="sur-side-overlap" value="70" min="30" max="90">
+                <span class="range-val" id="sur-side-val">70%</span>
+              </div>
+              <div class="form-group">
+                <label>FWD OVERLAP (%)</label>
+                <input type="range" id="sur-fwd-overlap" value="80" min="30" max="90">
+                <span class="range-val" id="sur-fwd-val">80%</span>
+              </div>
+              <div class="form-group">
+                <label>FOCAL LENGTH (mm)</label>
+                <input type="number" id="sur-focal" value="24" min="8" max="50">
+              </div>
+              <div class="form-group">
+                <label>FLIGHT SPEED (m/s)</label>
+                <input type="number" id="sur-speed" value="8" min="2" max="20">
+              </div>
+              <div class="form-group">
+                <label>WIND DIR (°)</label>
+                <input type="number" id="sur-wind-dir" value="0" min="0" max="359">
+              </div>
+              <div class="form-group">
+                <label>CAMERA</label>
+                <select id="sur-camera">
+                  <option value="phantom4pro">DJI Phantom 4 Pro (20MP)</option>
+                  <option value="mavic3m">DJI Mavic 3M (45MP)</option>
+                  <option value="p4multi">DJI P4 Multispectral</option>
+                  <option value="zenmuse">Zenmuse X7 (24MP)</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <button class="action-btn" id="btn-draw-aoi"><i class="fa fa-draw-polygon"></i> DRAW AOI</button>
+                <button class="action-btn btn-primary" id="btn-gen-grid"><i class="fa fa-border-all"></i> GENERATE</button>
+              </div>
+              <div id="survey-results" class="results-panel hidden">
+                <div class="result-grid">
+                  <div class="result-item"><span class="rlabel">COVERAGE</span><span class="rval" id="res-coverage">--</span></div>
+                  <div class="result-item"><span class="rlabel">DISTANCE</span><span class="rval" id="res-distance">--</span></div>
+                  <div class="result-item"><span class="rlabel">IMAGES</span><span class="rval" id="res-images">--</span></div>
+                  <div class="result-item"><span class="rlabel">FLIGHT TIME</span><span class="rval" id="res-time">--</span></div>
+                  <div class="result-item"><span class="rlabel">GSD</span><span class="rval" id="res-gsd">--</span></div>
+                  <div class="result-item"><span class="rlabel">FOOTPRINT W</span><span class="rval" id="res-footw">--</span></div>
+                </div>
+                <div class="btn-row">
+                  <button class="action-btn" id="btn-clear-grid"><i class="fa fa-trash"></i> CLEAR</button>
+                  <button class="action-btn btn-primary" id="btn-export-grid"><i class="fa fa-download"></i> EXPORT</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ══ MAP CENTER ══ -->
+      <main id="map-area">
+        <div id="map"></div>
+
+        <!-- Map toolbar -->
+        <div id="map-toolbar">
+          <button class="maptool-btn" id="btn-zoom-in" title="Zoom In"><i class="fa fa-plus"></i></button>
+          <button class="maptool-btn" id="btn-zoom-out" title="Zoom Out"><i class="fa fa-minus"></i></button>
+          <div class="maptool-sep"></div>
+          <button class="maptool-btn" id="btn-draw-polygon" title="Draw Polygon"><i class="fa fa-draw-polygon"></i></button>
+          <button class="maptool-btn" id="btn-draw-circle" title="Draw Circle AOI"><i class="fa fa-circle"></i></button>
+          <button class="maptool-btn" id="btn-draw-line" title="Draw Corridor"><i class="fa fa-route"></i></button>
+          <button class="maptool-btn" id="btn-clear-draw" title="Clear Drawings"><i class="fa fa-eraser"></i></button>
+          <div class="maptool-sep"></div>
+          <button class="maptool-btn" id="btn-locate" title="My Location"><i class="fa fa-crosshairs"></i></button>
+          <button class="maptool-btn" id="btn-fullscreen" title="Fullscreen Map"><i class="fa fa-expand"></i></button>
+        </div>
+
+        <!-- Coordinate display -->
+        <div id="coord-bar">
+          <span id="coord-display">LAT: -- | LON: --</span>
+          <span id="zoom-display">ZOOM: --</span>
+          <span id="scale-display">-- m</span>
+        </div>
+
+        <!-- NFZ Warning -->
+        <div id="nfz-warning" class="nfz-warning hidden">
+          <i class="fa fa-exclamation-triangle"></i> NFZ INTERSECTION DETECTED — REVIEW AIRSPACE
+        </div>
+      </main>
+
+      <!-- ══ RIGHT PANEL ══ -->
+      <aside id="right-panel">
+        <nav class="panel-tabs">
+          <button class="ptab active" data-rpanel="telemetry"><i class="fa fa-satellite-dish"></i><br>TELEM</button>
+          <button class="ptab" data-rpanel="analytics"><i class="fa fa-chart-line"></i><br>STATS</button>
+          <button class="ptab" data-rpanel="pipeline"><i class="fa fa-cogs"></i><br>PIPE</button>
+          <button class="ptab" data-rpanel="change"><i class="fa fa-exchange-alt"></i><br>DELTA</button>
+        </nav>
+
+        <div class="panel-body">
+          <!-- TELEMETRY PANEL -->
+          <div class="rpane active" id="rpane-telemetry">
+            <div class="pane-header"><h3>LIVE TELEMETRY</h3></div>
+            <div class="telem-drone-select">
+              <select id="telem-drone-sel">
+                <option value="">— Select Drone —</option>
+              </select>
+            </div>
+            <div id="telem-dashboard" class="telem-grid">
+              <div class="telem-card" id="tc-battery">
+                <div class="tc-icon"><i class="fa fa-battery-three-quarters"></i></div>
+                <div class="tc-data">
+                  <div class="tc-label">BATTERY</div>
+                  <div class="tc-value" id="tv-battery">--V</div>
+                  <div class="tc-sub" id="ts-battery">---%</div>
+                </div>
+              </div>
+              <div class="telem-card" id="tc-altitude">
+                <div class="tc-icon"><i class="fa fa-arrow-up"></i></div>
+                <div class="tc-data">
+                  <div class="tc-label">ALTITUDE</div>
+                  <div class="tc-value" id="tv-altitude">-- m</div>
+                  <div class="tc-sub" id="ts-altitude">AGL</div>
+                </div>
+              </div>
+              <div class="telem-card" id="tc-speed">
+                <div class="tc-icon"><i class="fa fa-tachometer-alt"></i></div>
+                <div class="tc-data">
+                  <div class="tc-label">SPEED</div>
+                  <div class="tc-value" id="tv-speed">-- m/s</div>
+                  <div class="tc-sub" id="ts-speed">GROUND</div>
+                </div>
+              </div>
+              <div class="telem-card" id="tc-signal">
+                <div class="tc-icon"><i class="fa fa-signal"></i></div>
+                <div class="tc-data">
+                  <div class="tc-label">SIGNAL</div>
+                  <div class="tc-value" id="tv-signal">-- dBm</div>
+                  <div class="tc-sub" id="ts-signal">RC LINK</div>
+                </div>
+              </div>
+              <div class="telem-card" id="tc-gps">
+                <div class="tc-icon"><i class="fa fa-satellite-dish"></i></div>
+                <div class="tc-data">
+                  <div class="tc-label">GPS SATS</div>
+                  <div class="tc-value" id="tv-gps">--</div>
+                  <div class="tc-sub" id="ts-gps">HDOP: --</div>
+                </div>
+              </div>
+              <div class="telem-card" id="tc-heading">
+                <div class="tc-icon"><i class="fa fa-compass"></i></div>
+                <div class="tc-data">
+                  <div class="tc-label">HEADING</div>
+                  <div class="tc-value" id="tv-heading">--°</div>
+                  <div class="tc-sub" id="ts-heading">MAGNETIC</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Attitude indicator -->
+            <div class="attitude-container">
+              <div class="att-label">ATTITUDE INDICATOR</div>
+              <canvas id="attitude-canvas" width="160" height="160"></canvas>
+            </div>
+
+            <!-- Alerts -->
+            <div class="telem-alerts" id="telem-alerts">
+              <div class="alert-hdr">ALERT LOG</div>
+              <div id="alert-feed"></div>
+            </div>
+          </div>
+
+          <!-- ANALYTICS PANEL -->
+          <div class="rpane" id="rpane-analytics">
+            <div class="pane-header"><h3>SURVEY ANALYTICS</h3></div>
+            <div id="analytics-content">
+              <div class="stat-cards">
+                <div class="stat-card">
+                  <div class="sc-label">TOTAL MISSIONS</div>
+                  <div class="sc-value" id="st-missions">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="sc-label">FLIGHT HOURS</div>
+                  <div class="sc-value" id="st-hours">0.0h</div>
+                </div>
+                <div class="stat-card">
+                  <div class="sc-label">AREA SURVEYED</div>
+                  <div class="sc-value" id="st-area">0 km²</div>
+                </div>
+                <div class="stat-card">
+                  <div class="sc-label">IMAGES TOTAL</div>
+                  <div class="sc-value" id="st-images">0</div>
+                </div>
+              </div>
+              <div class="chart-section">
+                <div class="chart-label">MISSION STATUS DISTRIBUTION</div>
+                <canvas id="status-chart" width="220" height="120"></canvas>
+              </div>
+              <div class="chart-section">
+                <div class="chart-label">FLEET UTILIZATION</div>
+                <div id="fleet-util-bars"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PIPELINE PANEL -->
+          <div class="rpane" id="rpane-pipeline">
+            <div class="pane-header">
+              <h3>DATA PIPELINE</h3>
+              <button class="mini-btn" id="btn-new-pipeline"><i class="fa fa-plus"></i></button>
+            </div>
+            <div class="pipeline-upload">
+              <div class="upload-zone" id="imagery-drop">
+                <i class="fa fa-images"></i>
+                <span>Upload Imagery Dataset</span>
+                <input type="file" id="imagery-input" multiple accept=".jpg,.tif,.tiff" style="display:none">
+              </div>
+            </div>
+            <div id="pipeline-jobs" class="scroll-list"></div>
+          </div>
+
+          <!-- CHANGE DETECTION PANEL -->
+          <div class="rpane" id="rpane-change">
+            <div class="pane-header"><h3>CHANGE DETECTION</h3></div>
+            <div class="change-controls">
+              <div class="form-group">
+                <label>DATE A</label>
+                <input type="date" id="change-date-a">
+              </div>
+              <div class="form-group">
+                <label>DATE B</label>
+                <input type="date" id="change-date-b">
+              </div>
+              <div class="form-group">
+                <label>DETECTION TYPE</label>
+                <select id="change-type">
+                  <option value="urban">Urban Expansion</option>
+                  <option value="vegetation">Vegetation Loss</option>
+                  <option value="flooding">Flooding</option>
+                  <option value="construction">Construction Activity</option>
+                </select>
+              </div>
+              <button class="action-btn btn-primary" id="btn-run-change"><i class="fa fa-search"></i> RUN ANALYSIS</button>
+              <div id="change-results" class="change-output hidden"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ══════════════════════ STATUS BAR ══════════════════════ -->
+    <footer id="statusbar">
+      <div class="status-left">
+        <span id="sb-coords"><i class="fa fa-map-marker-alt"></i> LAT: -.-- | LON: -.--</span>
+        <span id="sb-zoom">ZOOM: --</span>
+      </div>
+      <div class="status-center" id="sb-msg">◈ SYSTEM READY — UOEIS v2.4.1</div>
+      <div class="status-right">
+        <span id="sb-aoi">AOI: NONE</span>
+        <span id="sb-nfz">NFZ: CLEAR</span>
+        <span id="sb-active-drone">NO DRONE ACTIVE</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══════════════════════ MODALS ══════════════════════ -->
+
+  <!-- Drone Profile Modal -->
+  <div id="modal-drone" class="modal-overlay hidden">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h2 id="modal-drone-title">DRONE PROFILE</h2>
+        <button class="modal-close" data-modal="modal-drone"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modal-drone-body"></div>
+    </div>
+  </div>
+
+  <!-- Mission Modal -->
+  <div id="modal-mission" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-mission-title">NEW MISSION</h2>
+        <button class="modal-close" data-modal="modal-mission"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="mission-form">
+          <div class="form-row">
+            <div class="form-group"><label>MISSION ID</label><input type="text" id="mf-id" placeholder="M-2024-001"></div>
+            <div class="form-group"><label>DATE</label><input type="date" id="mf-date"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>DRONE</label><select id="mf-drone"></select></div>
+            <div class="form-group"><label>PILOT</label><input type="text" id="mf-pilot" placeholder="Pilot name"></div>
+          </div>
+          <div class="form-group"><label>SURVEY AREA</label><input type="text" id="mf-area" placeholder="Area description"></div>
+          <div class="form-row">
+            <div class="form-group"><label>STATUS</label>
+              <select id="mf-status">
+                <option value="planned">PLANNED</option>
+                <option value="active">ACTIVE</option>
+                <option value="completed">COMPLETED</option>
+                <option value="aborted">ABORTED</option>
+              </select>
+            </div>
+            <div class="form-group"><label>IMAGES</label><input type="number" id="mf-images" value="0"></div>
+          </div>
+          <div class="form-group"><label>NOTES</label><textarea id="mf-notes" rows="3" placeholder="Mission notes..."></textarea></div>
+          <div class="btn-row">
+            <button type="button" class="action-btn" data-modal="modal-mission">CANCEL</button>
+            <button type="submit" class="action-btn btn-primary">SAVE MISSION</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="modal-export" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>EXPORT DATA</h2>
+        <button class="modal-close" data-modal="modal-export"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="export-options">
+          <div class="export-section">
+            <h4>VECTOR DATA</h4>
+            <div class="export-btn-grid">
+              <button class="exp-btn" id="exp-geojson"><i class="fa fa-code"></i> GeoJSON</button>
+              <button class="exp-btn" id="exp-kml"><i class="fa fa-map"></i> KML</button>
+              <button class="exp-btn" id="exp-csv"><i class="fa fa-table"></i> CSV</button>
+            </div>
+          </div>
+          <div class="export-section">
+            <h4>REPORTS</h4>
+            <div class="export-btn-grid">
+              <button class="exp-btn" id="exp-pdf"><i class="fa fa-file-pdf"></i> Mission PDF</button>
+              <button class="exp-btn" id="exp-fleet-csv"><i class="fa fa-helicopter"></i> Fleet CSV</button>
+              <button class="exp-btn" id="exp-maint-csv"><i class="fa fa-wrench"></i> Maint CSV</button>
+            </div>
+          </div>
+          <div class="export-section">
+            <h4>MAP</h4>
+            <div class="export-btn-grid">
+              <button class="exp-btn" id="exp-png"><i class="fa fa-image"></i> Map PNG</button>
+              <button class="exp-btn" id="exp-waypoints"><i class="fa fa-map-pin"></i> Waypoints CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="export-compat">
+          <i class="fa fa-check-circle"></i> Compatible with ArcGIS, QGIS, Mission Planner
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Drone Modal -->
+  <div id="modal-add-drone" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>ADD DRONE</h2>
+        <button class="modal-close" data-modal="modal-add-drone"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="add-drone-form">
+          <div class="form-row">
+            <div class="form-group"><label>DRONE NAME</label><input type="text" id="adf-name" placeholder="e.g. PHANTOM-01" required></div>
+            <div class="form-group"><label>MANUFACTURER</label><input type="text" id="adf-mfr" placeholder="e.g. DJI" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>MODEL</label><input type="text" id="adf-model" placeholder="e.g. Phantom 4 Pro" required></div>
+            <div class="form-group"><label>SERIAL No.</label><input type="text" id="adf-serial" placeholder="SN-XXXXXXXX" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>MAX FLIGHT TIME (min)</label><input type="number" id="adf-flighttime" value="30" min="5" max="120"></div>
+            <div class="form-group"><label>MAX PAYLOAD (kg)</label><input type="number" id="adf-payload" value="0.5" step="0.1" min="0"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>FIRMWARE</label><input type="text" id="adf-firmware" placeholder="v1.0.0"></div>
+            <div class="form-group"><label>BATTERY TYPE</label><input type="text" id="adf-battery" placeholder="LiPo 5870mAh"></div>
+          </div>
+          <div class="form-group-inline">
+            <label><input type="checkbox" id="adf-rtk"> RTK CAPABLE</label>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="action-btn" data-modal="modal-add-drone">CANCEL</button>
+            <button type="submit" class="action-btn btn-primary">ADD DRONE</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerts Panel -->
+  <div id="alerts-panel" class="side-panel hidden">
+    <div class="sp-header">
+      <h3>SYSTEM ALERTS</h3>
+      <button id="close-alerts"><i class="fa fa-times"></i></button>
+    </div>
+    <div id="alerts-content" class="scroll-list"></div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- Leaflet Draw JS -->
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js" crossorigin=""></script>
+  <!-- Main App JS -->
+  <script src="app.js"></script>
+</body>
+</html>

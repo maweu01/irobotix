@@ -1,0 +1,195 @@
+{
+  "layers": [
+    {
+      "id": "nfz",
+      "name": "No-Fly Zones",
+      "group": "airspace",
+      "color": "#ff2244",
+      "opacity": 0.6,
+      "fill_opacity": 0.08,
+      "default": true,
+      "icon": "ban",
+      "source": "Simulated — KCAA Kenya",
+      "description": "Restricted airspace zones including airports, military areas and national parks",
+      "url": null
+    },
+    {
+      "id": "airports",
+      "name": "Airports & Aerodromes",
+      "group": "airspace",
+      "color": "#ff9500",
+      "opacity": 0.9,
+      "fill_opacity": 0.1,
+      "default": true,
+      "icon": "plane",
+      "source": "OurAirports / OpenStreetMap",
+      "description": "Licensed airport locations and controlled airspace boundaries",
+      "url": "data/airports.geojson"
+    },
+    {
+      "id": "military",
+      "name": "Military Restricted Areas",
+      "group": "airspace",
+      "color": "#cc0022",
+      "opacity": 0.8,
+      "fill_opacity": 0.12,
+      "default": false,
+      "icon": "shield-alt",
+      "source": "Simulated — Ministry of Defence",
+      "description": "Military training areas and permanently restricted airspace",
+      "url": null
+    },
+    {
+      "id": "national_parks",
+      "name": "National Parks & Reserves",
+      "group": "airspace",
+      "color": "#00cc66",
+      "opacity": 0.7,
+      "fill_opacity": 0.1,
+      "default": false,
+      "icon": "tree",
+      "source": "Kenya Wildlife Service / OpenStreetMap",
+      "description": "Protected areas where UAV flight requires special permits",
+      "url": "data/national_parks.geojson"
+    },
+    {
+      "id": "urban_restricted",
+      "name": "Urban Restricted Areas",
+      "group": "airspace",
+      "color": "#ff6600",
+      "opacity": 0.6,
+      "fill_opacity": 0.08,
+      "default": false,
+      "icon": "city",
+      "source": "KCAA / Municipal Authorities",
+      "description": "Dense urban areas requiring special authorization for UAV operations",
+      "url": null
+    },
+    {
+      "id": "admin_boundaries",
+      "name": "Administrative Boundaries",
+      "group": "operational",
+      "color": "#6a8aa8",
+      "opacity": 0.8,
+      "fill_opacity": 0.03,
+      "default": false,
+      "icon": "map",
+      "source": "Natural Earth / GADM",
+      "description": "County and sub-county administrative boundaries",
+      "url": "data/admin_boundaries.geojson"
+    },
+    {
+      "id": "roads",
+      "name": "Road Network",
+      "group": "operational",
+      "color": "#d4a800",
+      "opacity": 0.7,
+      "fill_opacity": 0.0,
+      "default": false,
+      "icon": "road",
+      "source": "OpenStreetMap",
+      "description": "Primary and secondary road network for ground access planning",
+      "url": "data/roads.geojson"
+    },
+    {
+      "id": "hydrology",
+      "name": "Hydrology / Water Bodies",
+      "group": "operational",
+      "color": "#0088ff",
+      "opacity": 0.7,
+      "fill_opacity": 0.15,
+      "default": false,
+      "icon": "water",
+      "source": "OpenStreetMap / Hydrosheds",
+      "description": "Rivers, lakes, and water bodies relevant to survey planning",
+      "url": "data/hydrology.geojson"
+    },
+    {
+      "id": "powerlines",
+      "name": "Power Lines & Infrastructure",
+      "group": "operational",
+      "color": "#ffff00",
+      "opacity": 0.9,
+      "fill_opacity": 0.0,
+      "default": false,
+      "icon": "bolt",
+      "source": "OpenStreetMap",
+      "description": "High-voltage power transmission lines — major collision hazard",
+      "url": "data/powerlines.geojson"
+    },
+    {
+      "id": "helipads",
+      "name": "Helipads",
+      "group": "operational",
+      "color": "#00ffcc",
+      "opacity": 0.9,
+      "fill_opacity": 0.1,
+      "default": false,
+      "icon": "helicopter",
+      "source": "OpenStreetMap",
+      "description": "Hospital, hotel and commercial helipad locations",
+      "url": "data/helipads.geojson"
+    },
+    {
+      "id": "urban_areas",
+      "name": "Urban Areas",
+      "group": "operational",
+      "color": "#8888ff",
+      "opacity": 0.5,
+      "fill_opacity": 0.08,
+      "default": false,
+      "icon": "building",
+      "source": "Natural Earth / OpenStreetMap",
+      "description": "Built-up urban extent polygons",
+      "url": "data/urban.geojson"
+    },
+    {
+      "id": "survey_blocks",
+      "name": "Survey Block Grid",
+      "group": "operational",
+      "color": "#00d4ff",
+      "opacity": 0.8,
+      "fill_opacity": 0.05,
+      "default": false,
+      "icon": "th",
+      "source": "UOEIS Internal",
+      "description": "1km × 1km survey block reference grid",
+      "url": "data/survey_grid.geojson"
+    }
+  ],
+  "basemaps": [
+    {
+      "id": "osm",
+      "name": "OpenStreetMap",
+      "url": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "attribution": "© OpenStreetMap contributors",
+      "maxZoom": 19
+    },
+    {
+      "id": "satellite",
+      "name": "Satellite",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "attribution": "© Esri, DigitalGlobe",
+      "maxZoom": 20
+    },
+    {
+      "id": "terrain",
+      "name": "Terrain",
+      "url": "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+      "attribution": "© OpenTopoMap contributors",
+      "maxZoom": 17
+    },
+    {
+      "id": "dark",
+      "name": "Dark",
+      "url": "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+      "attribution": "© CartoDB",
+      "maxZoom": 20
+    }
+  ],
+  "coordinate_systems": [
+    { "id": "wgs84", "name": "WGS84 Geographic (EPSG:4326)", "default": true },
+    { "id": "utm37s", "name": "UTM Zone 37S (EPSG:32737)", "default": false },
+    { "id": "arc1960", "name": "Arc 1960 / UTM 37S (Kenya)", "default": false }
+  ]
+}
